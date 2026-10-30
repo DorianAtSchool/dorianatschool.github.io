@@ -3,7 +3,19 @@
 
     const getRandom = (min, max) => Math.random() * (max - min) + min;
 
-    const moveRunawayButton = (button, container) => {
+    const fleeRadius = 110;
+
+    const distanceToRect = (x, y, rect) => {
+        const dx = Math.max(rect.left - x, 0, x - rect.right);
+        const dy = Math.max(rect.top - y, 0, y - rect.bottom);
+        return Math.hypot(dx, dy);
+    };
+
+    const rectsOverlap = (a, b, margin) =>
+        a.left < b.right + margin && a.right > b.left - margin &&
+        a.top < b.bottom + margin && a.bottom > b.top - margin;
+
+    const moveRunawayButton = (button, container, pointer, obstacles = []) => {
         if (!button || !container) {
             return;
         }
@@ -19,17 +31,52 @@
             button.dataset.runawayPlaceholder = "true";
         }
 
-        button.style.position = "absolute";
-        button.style.right = "auto";
+        // Roam the whole container, not just the button row
+        if (button.parentNode !== container) {
+            const start = button.getBoundingClientRect();
+            const origin = container.getBoundingClientRect();
+            container.appendChild(button);
+            button.style.position = "absolute";
+            button.style.right = "auto";
+            button.style.left = `${start.left - origin.left}px`;
+            button.style.top = `${start.top - origin.top}px`;
+            button.style.transition = "left 0.12s ease-out, top 0.12s ease-out";
+            button.style.zIndex = "2";
+        }
+
         const containerRect = container.getBoundingClientRect();
         const buttonRect = button.getBoundingClientRect();
         const maxLeft = Math.max(8, containerRect.width - buttonRect.width - 8);
         const maxTop = Math.max(8, containerRect.height - buttonRect.height - 8);
-        const left = Math.floor(getRandom(8, maxLeft));
-        const top = Math.floor(getRandom(8, maxTop));
+        const obstacleRects = obstacles.filter(Boolean).map((el) => el.getBoundingClientRect());
+        const px = pointer ? pointer.x : buttonRect.left + buttonRect.width / 2;
+        const py = pointer ? pointer.y : buttonRect.top + buttonRect.height / 2;
 
-        button.style.left = `${left}px`;
-        button.style.top = `${top}px`;
+        // Sample spots and jump to the one farthest from the pointer
+        let best = null;
+        for (let i = 0; i < 30; i += 1) {
+            const left = getRandom(8, maxLeft);
+            const top = getRandom(8, maxTop);
+            const rect = {
+                left: containerRect.left + left,
+                top: containerRect.top + top,
+                right: containerRect.left + left + buttonRect.width,
+                bottom: containerRect.top + top + buttonRect.height,
+            };
+            if (obstacleRects.some((o) => rectsOverlap(rect, o, 10))) {
+                continue;
+            }
+            const score = distanceToRect(px, py, rect);
+            if (!best || score > best.score) {
+                best = { left, top, score };
+            }
+        }
+        if (!best) {
+            return;
+        }
+
+        button.style.left = `${Math.floor(best.left)}px`;
+        button.style.top = `${Math.floor(best.top)}px`;
     };
 
     const launchConfetti = () => {
@@ -93,7 +140,13 @@
                 noFinal.style.right = "";
                 noFinal.style.bottom = "";
                 noFinal.style.position = "relative";
+                noFinal.style.transition = "";
+                noFinal.style.zIndex = "";
+                noFinal.style.display = "";
                 delete noFinal.dataset.runawayPlaceholder;
+                if (finalActions && noFinal.parentNode !== finalActions) {
+                    finalActions.appendChild(noFinal);
+                }
             }
             const placeholders = modal.querySelectorAll(".hiring-placeholder");
             placeholders.forEach((placeholder) => placeholder.remove());
@@ -126,6 +179,9 @@
                 if (finalActions) {
                     finalActions.classList.add("is-hidden");
                 }
+                if (noFinal) {
+                    noFinal.style.display = "none";
+                }
                 if (contact) {
                     contact.classList.remove("is-hidden");
                 }
@@ -134,13 +190,31 @@
         }
 
         if (noFinal) {
-            const move = () => moveRunawayButton(noFinal, runawayArea || finalActions);
-            noFinal.addEventListener("mouseenter", move);
-            noFinal.addEventListener("focus", move);
+            const closeButton = modal.querySelector(".hiring-close");
+            const move = (pointer) =>
+                moveRunawayButton(noFinal, runawayArea || finalActions, pointer, [yesFinal, closeButton]);
+
+            // Flee as soon as the cursor gets close, not only on contact
+            modal.addEventListener("mousemove", (event) => {
+                if (finalActions && finalActions.classList.contains("is-hidden")) {
+                    return;
+                }
+                const rect = noFinal.getBoundingClientRect();
+                if (distanceToRect(event.clientX, event.clientY, rect) < fleeRadius) {
+                    move({ x: event.clientX, y: event.clientY });
+                }
+            });
+            noFinal.addEventListener("mouseenter", (event) => move({ x: event.clientX, y: event.clientY }));
+            noFinal.addEventListener("focus", () => move());
+            noFinal.addEventListener("touchstart", (event) => {
+                event.preventDefault();
+                const touch = event.touches[0];
+                move(touch ? { x: touch.clientX, y: touch.clientY } : undefined);
+            }, { passive: false });
             noFinal.addEventListener("click", (event) => {
                 event.preventDefault();
                 event.stopPropagation();
-                move();
+                move({ x: event.clientX, y: event.clientY });
             });
         }
     };

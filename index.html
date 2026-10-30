@@ -14,15 +14,19 @@
         {% include nav.html prefix="" %}
 
     <header>
-        <div class="container">
+        <div class="container header-content">
+            <img src="profile.jpg" alt="Dorian Benhamou Goldfajn" class="profile-photo" width="160" height="160">
+            <div class="header-text">
             <h1>Dorian Benhamou Goldfajn</h1>
-            <p class="tagline">Computer Science Student &amp; AI/ML Researcher</p>
+            <p class="tagline">Predoc AI Safety Researcher</p>
             <div class="contact-info">
-                <a href="mailto:dbenhamougol@umass.edu">dbenhamougol@umass.edu</a>
+                <a href="mailto:Doriangol1@gmail.com">Doriangol1@gmail.com</a>
                 <a href="https://linkedin.com/in/DorianBenhamouGoldfajn" target="_blank">LinkedIn</a>
                 <a href="https://github.com/DorianAtSchool" target="_blank">GitHub</a>
                 <a href="https://huggingface.co/DorianAtSchool" target="_blank">Hugging Face</a>
                 <a href="https://scholar.google.com/citations?user=U8ARMesAAAAJ&hl=en" target="_blank">Google Scholar</a>
+                <a href="cv.pdf" download="Dorian_Benhamou_Goldfajn_CV.pdf">CV</a>
+            </div>
             </div>
         </div>
     </header>
@@ -31,15 +35,19 @@
         <section id="about">
             <h2>About Me</h2>
             <p>
-                I'm a computer science student at the University of Massachusetts Amherst with a passion for AI safety, alignment,
-                and interpretability. I'm advised by Prof. Shlomo Zilberstein @ the Resource-Bounded Reasoning Lab, where I currently work on multi-agent 
-                Vision-Language-Action systems. I've worked at Nasdaq for 3 terms, building and deploying several multi-agent AI systems. My work spans from 
-                theoretical explorations in developmental interpretability to practical applications in multi-agent reinforcement learning and robotics simulations.
+                I'm a Research Intern in <a href="https://s-abdelnabi.github.io/" target="_blank">Sahar Abdelnabi</a>'s <a href="https://is.mpg.de/compass" target="_blank">COMPASS Group</a> at the
+                <a href="https://is.mpg.de" target="_blank">Max Planck Institute for Intelligent Systems</a> in Tübingen, where I evaluate the
+                steerability and behavior of agent swarms. I graduated Cum Laude from the University of Massachusetts Amherst
+                in 2026 as a Commonwealth Honors College Scholar with Greatest Distinction.
             </p>
             <p>
-                I enjoy building projects that combine AI research with real-world applications. I'm particularly interested
-                in developmental interpretability, multi-agent systems, and the intersection of theory and practice
-                in machine learning.
+                My research focuses on AI safety, alignment, and multi-agent systems. As a <a href="https://sparai.org" target="_blank">SPAR</a> fellow mentored by
+                <a href="https://andyjliu.github.io" target="_blank">Andy Liu</a>, I studied how
+                value conflicts widen the gap between what LLMs say they value in assessments and how they act. At the
+                <a href="https://www.cics.umass.edu/organizations/resource-bounded-reasoning-research-group" target="_blank">Resource-Bounded Reasoning Lab</a>
+                under <a href="https://groups.cs.umass.edu/shlomo/" target="_blank">Prof. Shlomo Zilberstein</a>, I worked on coordination and communication between
+                physical agents using vision-language models. I've also spent three terms at Nasdaq
+                building and deploying multi-agent AI systems.
             </p>
         </section>
 
@@ -48,9 +56,12 @@
             <div class="education-item">
                 <div class="education-school">University of Massachusetts Amherst, Honors College</div>
                 <div class="education-degree">Bachelor's of Science - Computer Science, Honors | GPA: 3.9</div>
-                <div class="education-dates">Expected Graduation: May 2026</div>
+                <div class="education-dates">2022 – 2026</div>
                 <div class="education-details">
-                    Sample Coursework: Machine Learning, Health Analytics, Bioinformatics, Robotics, Algorithms, Linear Algebra, Calculus III
+                    Honors: <em>Cum Laude</em>, Commonwealth Honors College Scholar with Greatest Distinction
+                </div>
+                <div class="education-details">
+                    Relevant Coursework: Machine Learning, Health Analytics, Bioinformatics, Robotics, Algorithms, Linear Algebra, Calculus III
                 </div>
             </div>
         </section>
@@ -61,15 +72,64 @@
             <div class="experience-list">
                 <div class="experience-item">
                     <div class="experience-header">
-                        <span class="experience-company">Resource-Bounded Reasoning Lab (Prof. Shlomo Zilberstein)</span>
-                        <span class="experience-location">Amherst, MA</span>
+                        <span class="experience-company"><a href="https://is.mpg.de/compass" target="_blank">Max Planck Institute for Intelligent Systems – COMPASS Group</a></span>
+                        <span class="experience-location">Tübingen, Germany</span>
                     </div>
-                    <div class="experience-title">Student Researcher - Multi-Agent VLAs</div>
-                    <div class="experience-dates">Aug 2024 - Present</div>
+                    <div class="experience-title">Research Intern</div>
+                    <div class="experience-dates">Sep 2026 – Present</div>
+                    <div class="experience-meta">Advisor: <a href="https://s-abdelnabi.github.io/" target="_blank">Sahar Abdelnabi</a></div>
                     <div class="experience-description">
                         <ul>
-                            <li>Training Vision-Language-Action models and designing coordination frameworks for multi-agent systems</li>
-                            <li>Developing MARL and data generation environments in Isaac Lab for large-scale HPC parallel policy training</li>
+                            <li>Evaluating the steerability of agent swarms and analyzing swarm behavior</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="experience-item">
+                    <div class="experience-header">
+                        <span class="experience-company"><a href="https://www.cics.umass.edu/organizations/resource-bounded-reasoning-research-group" target="_blank">UMass Amherst – Resource-Bounded Reasoning Lab</a></span>
+                        <span class="experience-location">Amherst, MA</span>
+                    </div>
+                    <div class="experience-title">Student Researcher</div>
+                    <div class="experience-dates">Aug 2025 – Aug 2026</div>
+                    <div class="experience-meta">Advisor: <a href="https://groups.cs.umass.edu/shlomo/" target="_blank">Prof. Shlomo Zilberstein</a></div>
+                    <div class="experience-meta">Paper: <a href="https://arxiv.org/abs/2609.23997" target="_blank">RoboTalk: Learning Multi-Robot Communication and Coordination from Multimodal Demonstrations</a></div>
+                    <div class="experience-description">
+                        <ul>
+                            <li>Developed a pipeline and dataset for coordination between physical agents in a kitchen simulation environment using lightweight VLMs and natural-language communication</li>
+                            <li>Trained and evaluated VLMs and VLAs in Isaac Lab and MuJoCo</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="experience-item">
+                    <div class="experience-header">
+                        <span class="experience-company"><a href="https://sparai.org" target="_blank">Supervised Program for Alignment Research (SPAR)</a></span>
+                        <span class="experience-location">Remote</span>
+                    </div>
+                    <div class="experience-title">Research Fellow</div>
+                    <div class="experience-dates">Feb 2026 – June 2026</div>
+                    <div class="experience-meta">Mentor: <a href="https://andyjliu.github.io" target="_blank">Andy Liu</a></div>
+                    <div class="experience-meta">Report: <a href="https://library.sparai.org/reports/value-conflicts-widen-the-value-action-gap-in-llms-up6lmh/" target="_blank">Value Conflicts Widen the Value-Action Gap in LLMs</a> (arXiv in progress)</div>
+                    <div class="experience-description">
+                        <ul>
+                            <li>Evaluated the inconsistency between LLM actions and stated assessment values in value-conflicting scenarios</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="experience-item">
+                    <div class="experience-header">
+                        <span class="experience-company"><a href="https://www.cics.umass.edu/organizations/resource-bounded-reasoning-research-group" target="_blank">UMass Amherst – Resource-Bounded Reasoning Lab</a></span>
+                        <span class="experience-location">Amherst, MA</span>
+                    </div>
+                    <div class="experience-title">Student Researcher (Honors Thesis)</div>
+                    <div class="experience-dates">Aug 2024 – Aug 2025</div>
+                    <div class="experience-meta">Advisor: <a href="https://groups.cs.umass.edu/shlomo/" target="_blank">Prof. Shlomo Zilberstein</a></div>
+                    <div class="experience-meta">Paper: <a href="https://arxiv.org/abs/2501.14189" target="_blank">Distributed Multi-Agent Coordination Using Multi-Modal Foundation Models</a></div>
+                    <div class="experience-description">
+                        <ul>
+                            <li>Developed a framework for Distributed Constraint Optimization Problems (DCOPs) in which agents use vision-language policies to simulate and execute classical DCOP algorithms</li>
                         </ul>
                     </div>
                 </div>
@@ -79,13 +139,41 @@
                         <span class="experience-company">The Katz Lab</span>
                         <span class="experience-location">Amherst, MA</span>
                     </div>
-                    <div class="experience-title">Student Researcher - Computational Microbiology</div>
+                    <div class="experience-title">Student Researcher</div>
                     <div class="experience-dates">June 2023 – June 2024</div>
+                    <div class="experience-meta">Advisor: Prof. Paul Katz</div>
                     <div class="experience-description">
                         <ul>
-                            <li>Trained, evaluated, and fine-tuned neural networks for animal pose-estimation and behavior classification</li>
+                            <li>Collected manual data and fine-tuned CNNs for pose estimation and behavior classification of sea slugs, contributing to a behavioral neuroscience research project</li>
                         </ul>
                     </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="papers">
+            <h2>Papers</h2>
+            <div class="publications-list">
+                <div class="publication-item">
+                    <div class="publication-title">
+                        <a href="https://arxiv.org/abs/2609.23997" target="_blank">RoboTalk: Learning Multi-Robot Communication and Coordination from Multimodal Demonstrations</a>
+                    </div>
+                    <div class="publication-authors"><strong>Dorian Benhamou Goldfajn</strong>, Mason Nakamura, Saaduddin Mahmud, Justin Svegliato, Kyle H. Wray, and Shlomo Zilberstein</div>
+                    <div class="publication-venue">arXiv:2609.23997, 2026</div>
+                </div>
+                <div class="publication-item">
+                    <div class="publication-title">
+                        <a href="https://library.sparai.org/reports/value-conflicts-widen-the-value-action-gap-in-llms-up6lmh/" target="_blank">Value Conflicts Widen the Value-Action Gap in LLMs</a>
+                    </div>
+                    <div class="publication-authors"><strong>Dorian Benhamou Goldfajn</strong> and Andy Liu</div>
+                    <div class="publication-venue">SPAR Report, 2026 (arXiv in progress)</div>
+                </div>
+                <div class="publication-item">
+                    <div class="publication-title">
+                        <a href="https://arxiv.org/abs/2501.14189" target="_blank">Distributed Multi-Agent Coordination Using Multi-Modal Foundation Models</a>
+                    </div>
+                    <div class="publication-authors">Saaduddin Mahmud, <strong>Dorian Benhamou Goldfajn</strong>, and Shlomo Zilberstein</div>
+                    <div class="publication-venue">arXiv:2501.14189, 2025</div>
                 </div>
             </div>
         </section>
@@ -98,11 +186,11 @@
                         <span class="experience-company">Nasdaq</span>
                         <span class="experience-location">Boston, MA</span>
                     </div>
-                    <div class="experience-title">AI Research &amp; Development Fellow – Sustainable Lens</div>
+                    <div class="experience-title">AI Research &amp; Development Fellow</div>
                     <div class="experience-dates">Sep 2025 – Dec 2025</div>
                     <div class="experience-description">
                         <ul>
-                            <li>Developed a fully deployed LangGraph pipeline with safety guardrails, serving over 5,000 Nasdaq-listed companies</li>
+                            <li>Developed and deployed a LangGraph pipeline with safety guardrails, serving over 5,000 Nasdaq-listed companies</li>
                             <li>Implemented web, SQL, Elasticsearch, and deep agents on high-stakes sustainability data from 11,000 companies</li>
                         </ul>
                     </div>
@@ -113,7 +201,7 @@
                         <span class="experience-company">Nasdaq</span>
                         <span class="experience-location">Boston, MA</span>
                     </div>
-                    <div class="experience-title">AI &amp; Software Engineer Intern - Nasdaq Labs</div>
+                    <div class="experience-title">AI &amp; Software Engineer Intern</div>
                     <div class="experience-dates">June 2025 – Aug 2025</div>
                     <div class="experience-description">
                         <ul>
@@ -128,11 +216,11 @@
                         <span class="experience-company">Nasdaq</span>
                         <span class="experience-location">Boston, MA</span>
                     </div>
-                    <div class="experience-title">Software Engineer Intern – GenAI Platform</div>
+                    <div class="experience-title">Software Engineer Intern</div>
                     <div class="experience-dates">June 2024 – Aug 2024</div>
                     <div class="experience-description">
                         <ul>
-                            <li>Automated document generation and processing using LLMs, Python, LangChain, AWS, and React</li>
+                            <li>Automated general document generation and processing using LLMs, Python, LangChain, AWS, and React</li>
                             <li>Reduced processing time 10x, contributing to an estimated $15.4M in annual savings</li>
                         </ul>
                     </div>
@@ -168,10 +256,6 @@
                     <p class="description">
                         An AI red teaming tool that simulates attacks to benchmark LLM security. Features a variety of attacker personas, configurable defenses, real-time conversation streaming, and experiment analytics. Built with FastAPI + React + LiteLLM.
                     </p>
-                    <div class="stats">
-                        <span>Stars: 2</span>
-                        <span>Updated: Jan 2026</span>
-                    </div>
                     <a href="https://github.com/DorianAtSchool/Saruman" target="_blank" class="github-link">View on GitHub →</a>
                 </div>
 
@@ -181,10 +265,6 @@
                     <p class="description">
                         Singular Learning Theory research experiments in the context of curriculum learning, finetuning, and direct training in modular arithmetic tasks using PyTorch and devinterp.
                     </p>
-                    <div class="stats">
-                        <span>Stars: 1</span>
-                        <span>Updated: Jan 2026</span>
-                    </div>
                     <a href="https://github.com/DorianAtSchool/SLT_experiments" target="_blank" class="github-link">View on GitHub →</a>
                 </div>
 
@@ -194,10 +274,6 @@
                     <p class="description">
                         A simulation environment of 4 Franka Panda arms on a table for multi-agent RL training using MuJoCo and Gymnasium.
                     </p>
-                    <div class="stats">
-                        <span>Stars: 1</span>
-                        <span>Updated: Nov 2025</span>
-                    </div>
                     <a href="https://github.com/DorianAtSchool/Franka_table" target="_blank" class="github-link">View on GitHub →</a>
                 </div>
                 
@@ -207,10 +283,6 @@
                     <p class="description">
                         An Isaac Sim environment for the Spot robot with arm, designed to train multiple VLAs.
                     </p>
-                    <div class="stats">
-                        <span>Stars: 0</span>
-                        <span>Updated: Dec 2025</span>
-                    </div>
                     <a href="https://github.com/DorianAtSchool/spot_with_arm_multiagent" target="_blank" class="github-link">View on GitHub →</a>
                 </div>
                 
@@ -254,18 +326,6 @@
             </div>
         </section>
 
-        <section id="publications">
-            <h2>Publications</h2>
-            <div class="publications-list">
-                <div class="publication-item">
-                    <div class="publication-title">
-                        <a href="https://arxiv.org/abs/2501.14189" target="_blank">Distributed Multi-Agent Coordination Using Multi-Modal Foundation Models</a>
-                    </div>
-                    <div class="publication-venue">arXiv:2501.14189, 2025</div>
-                </div>
-            </div>
-        </section>
-
         <section id="skills">
             <h2>Skills</h2>
             <div class="skills-category">
@@ -297,8 +357,10 @@
                     <span class="skill">Keras</span>
                     <span class="skill">JAX</span>
                     <span class="skill">SciPy</span>
-                    <span class="skill">CUDA</span>
                     <span class="skill">Slurm</span>
+                    <span class="skill">Isaac Lab</span>
+                    <span class="skill">MuJoCo</span>
+                    <span class="skill">LeRobot</span>
                 </div>
             </div>
             <div class="skills-category">
@@ -327,6 +389,17 @@
             </div>
         </section>
 
+        <section id="honors">
+            <h2>Honors &amp; Awards</h2>
+            <ul class="honors-list">
+                <li><strong>Commonwealth Honors College Scholar with Greatest Distinction</strong> – June 2026</li>
+                <li><strong>UMass Amherst Dean's Award</strong> – All semesters</li>
+                <li><strong>UMass Amherst Dean's List</strong> – All semesters</li>
+                <li><strong>Massachusetts Seal of Biliteracy</strong> – June 2022</li>
+                <li><strong>AP Scholar with Honor</strong> – July 2022</li>
+            </ul>
+        </section>
+
         <section id="interests">
             <h2>Interests</h2>
             <div class="interests-grid">
@@ -349,7 +422,7 @@
                     <span class="interest-text">Snowboarding</span>
                 </div>
                 <div class="interest-item">
-                    <span class="interest-text">Travel</span>
+                    <span class="interest-text">Traveling</span>
                 </div>
             </div>
 

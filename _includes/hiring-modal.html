@@ -1,23 +1,21 @@
 {% assign script_src = include.script_src | default: "hiring-modal.js" %}
 <div class="hiring-modal is-hidden" data-hiring-modal aria-hidden="true">
-    <div class="hiring-dialog" role="dialog" aria-modal="true" aria-labelledby="hiring-question">
+    <div class="hiring-dialog" data-hiring-runaway-area role="dialog" aria-modal="true" aria-labelledby="hiring-question">
         <button class="hiring-close" type="button" data-hiring-close aria-label="Close">x</button>
         <p class="hiring-question" id="hiring-question" data-hiring-question>
             Hire me??
         </p>
-        <div class="hiring-actions hiring-actions--final" data-hiring-final data-hiring-runaway-area>
+        <div class="hiring-actions hiring-actions--final" data-hiring-final>
             <button class="hiring-choice primary" type="button" data-hiring-yes-final>Yes</button>
             <button class="hiring-choice runaway" type="button" data-hiring-no-final>No</button>
         </div>
         <div class="hiring-contact is-hidden" data-hiring-contact>
             <p>Contact me!</p>
             <p>
-                <a href="mailto:dbenhamougol@umass.edu">dbenhamougol@umass.edu</a> |
-                <a href="mailto:doriangol1@gmail.com">doriangol1@gmail.com</a>
+                <a href="mailto:Doriangol1@gmail.com">Doriangol1@gmail.com</a>
             </p>
             <p>
-                <a href="https://linkedin.com/in/DorianBenhamouGoldfajn" target="_blank">LinkedIn</a> ·
-                <a href="https://github.com/DorianAtSchool" target="_blank">GitHub</a>
+                <a href="https://linkedin.com/in/DorianBenhamouGoldfajn" target="_blank">LinkedIn</a>
             </p>
         </div>
     </div>

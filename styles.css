@@ -55,11 +55,22 @@ nav .site-name:hover {
     color: var(--gray);
 }
 
+nav .site-name {
+    white-space: nowrap;
+}
+
 nav ul {
     list-style: none;
     display: flex;
-    gap: 30px;
-    flex-wrap: wrap;
+    align-items: center;
+    gap: 22px;
+    flex-wrap: nowrap;
+}
+
+nav ul li {
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
 }
 
 nav ul li a {
@@ -277,6 +288,21 @@ header {
     text-align: left;
 }
 
+.header-content {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.profile-photo {
+    width: 160px;
+    height: 160px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid var(--tan-dark);
+}
+
 header h1 {
     font-size: 2.5em;
     margin-bottom: 15px;
@@ -422,7 +448,7 @@ h2 {
 }
 
 /* Publications Section */
-#publications {
+#papers {
     margin-bottom: 60px;
 }
 
@@ -454,6 +480,12 @@ h2 {
 
 .publication-title a:hover {
     text-decoration: underline;
+}
+
+.publication-authors {
+    font-size: 0.9em;
+    color: var(--black-light);
+    margin-bottom: 3px;
 }
 
 .publication-venue {
@@ -746,7 +778,7 @@ footer {
 }
 
 /* Experience Section */
-#experience, #research, #leadership {
+#experience, #research, #leadership, #honors {
     margin-bottom: 60px;
 }
 
@@ -798,8 +830,31 @@ footer {
     margin-bottom: 10px;
 }
 
+.experience-meta {
+    font-size: 0.9em;
+    color: var(--black-light);
+    margin-bottom: 3px;
+}
+
+.experience-meta a,
+.experience-company a {
+    color: inherit;
+}
+
 .experience-description {
     margin-top: 10px;
+}
+
+/* Honors Section */
+.honors-list {
+    margin: 20px 0 0 20px;
+    color: var(--black-light);
+}
+
+.honors-list li {
+    margin-bottom: 8px;
+    font-size: 0.95em;
+    line-height: 1.6;
 }
 
 .experience-description ul {
@@ -811,32 +866,6 @@ footer {
     margin-bottom: 6px;
     font-size: 0.95em;
     line-height: 1.6;
-}
-
-/* Resume Section */
-#resume {
-    margin-bottom: 60px;
-}
-
-#resume p {
-    color: var(--black-light);
-    margin-bottom: 15px;
-}
-
-.resume-link {
-    display: inline-block;
-    padding: 8px 16px;
-    background: var(--black);
-    color: white;
-    text-decoration: none;
-    border-radius: 3px;
-    font-weight: 400;
-    font-size: 0.9em;
-    transition: all 0.2s ease;
-}
-
-.resume-link:hover {
-    background: var(--black-light);
 }
 
 /* Education Section */
@@ -873,6 +902,19 @@ footer {
 }
 
 /* Responsive Design */
+@media (max-width: 900px) {
+    nav .container {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    nav ul {
+        gap: 6px 15px;
+        flex-wrap: wrap;
+    }
+}
+
 @media (max-width: 768px) {
     header h1 {
         font-size: 2em;
@@ -894,8 +936,15 @@ footer {
         margin-bottom: 40px;
     }
 
-    nav ul {
-        gap: 15px;
+    .header-content {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    .profile-photo {
+        width: 120px;
+        height: 120px;
     }
 
     .contact-info {
@@ -956,6 +1005,6 @@ footer {
     }
 
     nav ul {
-        gap: 15px;
+        gap: 6px 12px;
     }
 }
